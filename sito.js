@@ -11,6 +11,17 @@ var WA_NUM = '393420000730';
   function guard(img){ img.addEventListener('error', function(){ img.style.visibility = 'hidden'; }); }
   document.querySelectorAll('.stampa img').forEach(guard);
 
+  /* ---------- Natale: neve, solo se il tema di Natale è acceso ---------- */
+  if (root.classList.contains('natale') && !reduce) {
+    var neve = el('div', { class:'neve', 'aria-hidden':'true' });
+    for (var k = 0; k < 22; k++) {
+      var fiocco = document.createElement('i');
+      fiocco.style.cssText = '--x:' + (Math.random() * 100).toFixed(1) + 'vw;--s:' + (3 + Math.random() * 5).toFixed(1) + 'px;--t:' + (11 + Math.random() * 12).toFixed(1) + 's;--r:-' + (Math.random() * 23).toFixed(1) + 's;--d:' + Math.round(Math.random() * 80 - 40) + 'px;--o:' + (0.55 + Math.random() * 0.4).toFixed(2);
+      neve.appendChild(fiocco);
+    }
+    document.body.appendChild(neve);
+  }
+
   /* ---------- tema ---------- */
   var tb = document.getElementById('tasto-tema');
   if (tb) tb.addEventListener('click', function(){
